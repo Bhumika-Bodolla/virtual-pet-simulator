@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pet Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <h2 class="logo">🐾 Pet Shop</h2>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="pet.html">Play</a>
+      <a href="shop.html">Shop</a>
+    </nav>
+  </header>
+
+  <main class="shop-container">
+    <h1>🛒 Shop</h1>
+    <p>Spend your coins to buy items. Use items from your Inventory on the Play page.</p>
+
+    <div class="shop-grid">
+      <div class="shop-card">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.l_5TUyv_CgOF2lYxoqIUqQHaEl?rs=1&pid=ImgDetMain&o=7&rm=3" alt="food">
+        <h4>Food Pack</h4>
+        <p>+25 Hunger</p>
+        <p class="price">Cost: 10</p>
+        <button onclick="buyItem('food_small')">Buy</button>
+      </div>
+
+      <div class="shop-card">
+        <img src="https://m.media-amazon.com/images/I/51cJDwGMm8L.jpg" alt="ball">
+        <h4>Ball Toy</h4>
+        <p>+20 Happiness</p>
+        <p class="price">Cost: 12</p>
+        <button onclick="buyItem('toy_ball')">Buy</button>
+      </div>
+
+      <div class="shop-card">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.3zyMvuahpWxPYQ_kLLcjJAHaHa?w=800&h=800&rs=1&pid=ImgDetMain&o=7&rm=3" alt="bed">
+        <h4>Soft Bed</h4>
+        <p>+30 Energy when used</p>
+        <p class="price">Cost: 20</p>
+        <button onclick="buyItem('bed_soft')">Buy</button>
+      </div>
+
+      <div class="shop-card">
+        <img src="https://im.whatshot.in/img/2020/Aug/4-cropped-19-1596617672.jpg" alt="feast">
+        <h4>Feast</h4>
+        <p>+50 Hunger</p>
+        <p class="price">Cost: 40</p>
+        <button onclick="buyItem('food_feast')">Buy</button>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:18px;">
+      <button onclick="location.href='pet.html'">Back to Game</button>
+    </div>
+  </main>
+
+  <!-- <script src="script.js"></script> -->
+   <script src="script.js" defer></script>
+   <footer class="footer">
+  <div class="footer-content">
+    <h3>🐾 Virtual Pet Simulator</h3>
+    <p>Take care of your virtual pet, keep it happy & healthy!</p>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="pet.html">Play</a>
+      <a href="shop.html">Shop</a>
+    </div>
+
+    <p class="copyright">© 2025 Virtual Pet | Designed by Bhumi</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

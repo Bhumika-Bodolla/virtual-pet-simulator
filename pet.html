@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Virtual Pet - Play</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <h2 class="logo">🐾 Virtual Pet</h2>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="pet.html">Play</a>
+      <a href="info.html">Pet Info</a>
+      <a href="shop.html">Shop</a>
+      <!-- <a href="achievements.html">Achievements</a> -->
+      <!-- <a href="gallery.html">Gallery</a> -->
+      <!-- <a href="settings.html">Settings</a> -->
+      <!-- <a href="about.html">About</a> -->
+    </nav>
+  </header>
+
+  <main class="game-area">
+    <section class="game-left">
+      <div class="pet-card">
+        <img id="pet-img" src="https://www.northerndailyleader.com.au/images/transform/v1/crop/frm/eV5wxSqxRk6zfLmD5bhc9J/82e0370b-c509-4bb5-b630-572c16d3a791.jpg/r0_0_2700_1800_w1200_h678_fmax.jpg" alt="pet">
+        <p id="pet-state">😊 Happy</p>
+        <div class="pet-actions">
+          <button onclick="feedPet()">🍖 Feed</button>
+          <button onclick="playPet()">🎾 Play</button>
+          <button onclick="sleepPet()">😴 Sleep</button>
+        </div>
+      </div>
+
+      <div class="notifications" id="notifications"></div>
+    </section>
+
+    <section class="game-right">
+      <div class="stats-panel">
+        <h3>Stats</h3>
+        <div class="stat-row">
+          <span>Hunger</span>
+          <div class="bar"><div id="hunger-bar"></div></div>
+          <span id="hunger-num" class="num">50</span>
+        </div>
+
+        <div class="stat-row">
+          <span>Happiness</span>
+          <div class="bar"><div id="happiness-bar"></div></div>
+          <span id="happiness-num" class="num">50</span>
+        </div>
+
+        <div class="stat-row">
+          <span>Energy</span>
+          <div class="bar"><div id="energy-bar"></div></div>
+          <span id="energy-num" class="num">50</span>
+        </div>
+
+        <div class="stat-row">
+          <span>Health</span>
+          <div class="bar"><div id="health-bar"></div></div>
+          <span id="health-num" class="num">100</span>
+        </div>
+
+        <div class="stat-row coins-row">
+          <span>Coins</span>
+          <div class="coin-display">🏅 <span id="coins">0</span></div>
+        </div>
+
+      </div>
+
+      <div class="inventory-panel">
+        <h3>Inventory</h3>
+        <div id="inventory-list" class="inventory-list">
+          <!-- items inserted by JS -->
+        </div>
+        <div class="inventory-actions">
+          <button onclick="openShop()">Get Items</button>
+          <button onclick="useBestBed()">Use Best Bed</button>
+        </div>
+      </div>
+    </section>
+  </main><div class="home-content">
+ 
+</div>
+
+  <footer class="footer">
+  <div class="footer-content">
+    <h3>🐾 Virtual Pet Simulator</h3>
+    <p>Take care of your virtual pet, keep it happy & healthy!</p>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="pet.html">Play</a>
+      <a href="shop.html">Shop</a>
+    </div>
+
+    <p class="copyright">© 2025 Virtual Pet | Designed by Bhumi</p>
+  </div>
+</footer>
+
+
+  <script src="script.js"></script>
+</body>
+</html>

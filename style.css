@@ -1,0 +1,235 @@
+/* ---------- Basic layout ---------- */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg,#DE8FF9 0%, #eaf5ff 100%);
+  color: #223;
+  min-height: 100vh;
+}
+body, h1, h2, h3, h4, h5, h6, p, div, span, button {
+  color: #333 !important;   /* dark grey */
+}
+
+
+/* Navbar */
+.navbar {
+  background: linear-gradient(90deg,#A962BB,#72a6ff);
+  color: #ba0e0e;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 28px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.navbar .logo { font-size:20px; font-weight:700; }
+.navbar nav a {
+  color:white; margin-left:14px; text-decoration:none; font-weight:600;
+}
+.navbar nav a:hover{ text-decoration:underline; }
+
+/* Home + Sections */
+.home-container, .info-container, .shop-container {
+  max-width:1000px; margin:48px auto; padding:28px;
+  background: white; border-radius:14px;
+  box-shadow: 0 10px 30px rgba(34,34,60,0.08);
+  text-align:center;
+}
+
+/* Buttons */
+button {
+  background:#4f82e8; color:white; border:none; padding:10px 16px;
+  border-radius:10px; cursor:pointer; font-weight:700;
+}
+button.ghost { background:transparent; border:2px solid #4f82e8; color:#4f82e8; }
+
+.start-btn { font-size:18px; padding:12px 22px; margin:10px; }
+
+/* Game area layout */
+.game-area {
+  display:flex; gap:22px; max-width:1100px; margin:40px auto; padding:8px;
+}
+.game-left { flex:1; display:flex; flex-direction:column; gap:16px; align-items:center; }
+.game-right { width:360px; }
+
+/* Pet card */
+.pet-card {
+  background:white; padding:18px; border-radius:14px; width:100%;
+  box-shadow: 0 8px 24px rgba(34,34,60,0.06);
+  text-align:center;
+}
+.pet-card img { width:240px; height:auto; transition: transform .25s ease; }
+.pet-actions { margin-top:10px; display:flex; gap:8px; justify-content:center; }
+.pet-actions button { padding:8px 14px; border-radius:10px; }
+
+/* Notifications (toasts) */
+.notifications { position:relative; width:100%; display:flex; flex-direction:column; gap:8px; align-items:center; }
+.toast {
+  background: rgba(34,34,60,0.95); color:#fff; padding:10px 14px; border-radius:10px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25); animation: slideIn .25s ease;
+}
+@keyframes slideIn { from { transform: translateY(-10px); opacity:0 } to { transform:none; opacity:1 } }
+
+/* Stats panel */
+.stats-panel { background:rgb(235, 239, 236); padding:14px; border-radius:12px; box-shadow: 0 8px 24px rgba(34,34,60,0.06); }
+.stats-panel h3 { margin-top:0; }
+.stat-row { display:flex; align-items:center; gap:10px; margin:10px 0; }
+.stat-row .bar { flex:1; height:14px; background:#eee; border-radius:10px; overflow:hidden; }
+.stat-row .bar div { height:100%; width:50%; background:linear-gradient(90deg,#77dd77,#4bbf7b); transition:width .35s ease; }
+.stat-row .num { width:42px; text-align:right; font-weight:700; }
+
+/* Coins */
+.coins-row .coin-display { background:#fff2; padding:6px 10px; border-radius:999px; font-weight:800; }
+
+/* Inventory panel */
+.inventory-panel { margin-top:18px; padding:12px; background:white; border-radius:12px; box-shadow: 0 8px 18px rgba(34,34,60,0.06); }
+.inventory-list { display:flex; gap:8px; flex-wrap:wrap; }
+.inv-item {
+  background:linear-gradient(180deg,#fff,#f6f9ff); border-radius:10px; padding:8px 10px;
+  display:flex; gap:10px; align-items:center; min-width:150px; justify-content:space-between;
+  box-shadow: 0 6px 14px rgba(34,34,60,0.04);
+}
+.inv-item img { width:40px; }
+
+/* Shop */
+.shop-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; margin-top:18px; }
+.shop-card { background:white; padding:12px; border-radius:12px; box-shadow: 0 8px 24px rgba(34,34,60,0.06); text-align:center; }
+.shop-card img{ width:100px; height:100px; object-fit:contain; }
+
+/* Responsive */
+@media (max-width:900px) {
+  .game-area { flex-direction:column; padding:12px; }
+  .game-right{ width:100%; }
+}
+
+/* Smooth fade + scale animation for pet */
+#pet-img {
+  width: 260px;
+  transition: transform 0.4s ease, filter 0.3s ease;
+}
+
+.pet-happy-anim {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 8px gold);
+}
+
+.pet-sad-anim {
+  transform: scale(0.95);
+  filter: grayscale(30%);
+}
+
+.pet-sleep-anim {
+  opacity: 0.85;
+  filter: blur(1px);
+}
+
+
+/* --- Buttons improved --- */
+button {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #08b4ed;
+  color:white;
+  font-weight: bold;
+  transition: 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  background: #ffb73d;
+}
+
+/* Toast styling */
+.toast {
+  padding: 10px;
+  background: #ffefc2;
+  border-left: 4px solid #ffb300;
+  margin: 6px 0;
+  animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Stats bar animation */
+.bar div {
+  height: 100%;
+  background: linear-gradient(90deg, #D962BB, #9c2d86);
+  border-radius: 10px;
+  transition: width 0.4s ease-in-out;
+}
+
+.navbar {
+  background: #be7bd4 ;
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.game-area {
+  display: flex;
+  gap: 30px;
+  padding: 30px;
+}
+
+/* Card styling */
+.pet-card, .stats-panel, .inventory-panel {
+  background: #fff;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.footer {
+  background: #be7bd4;      /* Soft pink */
+  padding: 25px 10px;
+  text-align: center;
+  margin-top: 40px;
+  border-top: 3px solid #ffb3d9;
+}
+
+.footer-content h3 {
+  margin: 0;
+  font-size: 22px;
+  color: #333;
+  font-weight: 600;
+}
+
+.footer-content p {
+  margin: 6px 0;
+  color: #555;
+}
+
+.footer-links {
+  margin: 10px 0;
+}
+
+.footer-links a {
+  color: #444;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 0 12px;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #ff007a;
+  text-decoration: underline;
+}
+
+.footer .copyright {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #666;
+}
+
+/* Only for Home Page */
+.home-content {
+  margin-bottom: 80px; 
+  margin-top:120px;  /* Increase this value for more space */
+}
